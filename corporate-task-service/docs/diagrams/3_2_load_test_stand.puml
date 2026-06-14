@@ -1,0 +1,34 @@
+@startuml
+title Рисунок 3.2 - Стенд нагрузочного тестирования и поток контрольных запросов
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+actor "Тестовый клиент\n(PowerShell скрипт)" as Client
+component "Генератор запросов\n200 итераций / маршрут" as Generator
+
+node "Локальный хост" {
+  component "Go HTTP Server\n:8080" as Server
+  component "Transport Layer\nвключая auth middleware" as Transport
+  component "Service Layer\nбизнес-обработка" as Service
+  database "SQLite Store\nusers/tasks/sessions" as Store
+}
+
+component "Метрики" as Metrics
+
+Client --> Generator : Запуск тестовой серии
+Generator --> Server : GET /healthz
+Generator --> Server : GET /api/v1/tasks\n(Authorization: Bearer ...)
+
+Server --> Transport : Обработка HTTP
+Transport --> Service : Вызов бизнес-логики
+Service --> Store : Чтение данных
+Store --> Service : Результат выборки
+Service --> Transport : Ответ операции
+Transport --> Server : JSON + HTTP status
+Server --> Generator : Ответ запроса
+
+Generator --> Metrics : Фиксация времени\nи расчет среднего отклика
+Metrics --> Client : Итоговые показатели
+
+@enduml

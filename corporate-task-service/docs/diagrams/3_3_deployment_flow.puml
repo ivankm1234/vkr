@@ -1,0 +1,35 @@
+@startuml
+title Рисунок 3.3 - Последовательность развертывания и первого запуска системы
+
+skinparam shadowing false
+skinparam participantPadding 20
+
+actor "Разработчик/\nадминистратор" as User
+participant "Локальная среда\nWindows" as Env
+participant "Go приложение\ncorporate-task-service" as App
+participant "REST API\n/api/v1/*" as API
+participant "Web UI\n/, /app.html" as UI
+
+User -> Env : Переход в каталог проекта
+User -> Env : go run ./cmd/server
+Env -> App : Запуск процесса на :8080
+App -> API : Инициализация маршрутов API
+App -> UI : Инициализация статических страниц
+
+User -> API : GET /healthz
+API --> User : 200 {status: "ok"}
+
+User -> UI : Открытие /
+UI --> User : Форма авторизации/регистрации
+
+User -> API : POST /api/v1/auth/register
+API --> User : 201 Created
+User -> API : POST /api/v1/auth/login
+API --> User : 200 + token
+
+User -> UI : Переход на /app.html
+UI -> API : Запросы с Bearer token
+API --> UI : Задачи, пользователи, аналитика
+UI --> User : Рабочий экран системы
+
+@enduml

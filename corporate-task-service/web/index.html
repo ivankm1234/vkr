@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Task Service</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Corporate Task Service</h1>
+      <p class="subtitle">Авторизация и регистрация пользователей</p>
+    </header>
+
+    <section class="card auth-card">
+      <div class="auth-head">
+        <h2>Авторизация</h2>
+      </div>
+      <div class="auth-tabs">
+        <button id="tab-login" type="button" class="tab-button active">Вход</button>
+        <button id="tab-register" type="button" class="tab-button">Регистрация</button>
+      </div>
+
+      <div id="panel-login" class="auth-panel">
+          <form id="login-form">
+            <div class="row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" value="admin@example.com" required>
+            </div>
+            <div class="row">
+              <label for="password">Пароль</label>
+              <input id="password" name="password" type="password" value="secret123" required>
+            </div>
+            <button type="submit">Войти</button>
+          </form>
+      </div>
+
+      <div id="panel-register" class="auth-panel hidden">
+          <form id="register-form">
+            <div class="row">
+              <label for="registerName">Имя</label>
+              <input id="registerName" name="name" type="text" value="Admin" required>
+            </div>
+            <div class="row">
+              <label for="registerEmail">Email</label>
+              <input id="registerEmail" name="email" type="email" value="admin@example.com" required>
+            </div>
+            <div class="row">
+              <label for="registerPassword">Пароль</label>
+              <input id="registerPassword" name="password" type="password" value="secret123" required>
+            </div>
+            <div class="row">
+              <label for="registerRole">Роль</label>
+              <select id="registerRole" name="role">
+                <option value="user">user</option>
+                <option value="manager">manager</option>
+                <option value="admin" selected>admin</option>
+              </select>
+            </div>
+            <button type="submit">Зарегистрироваться</button>
+          </form>
+      </div>
+      <p id="auth-hint" class="muted">Не авторизован</p>
+    </section>
+
+    <p id="message" class="message"></p>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

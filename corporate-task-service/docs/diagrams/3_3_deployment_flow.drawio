@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" modified="2026-04-16T00:00:00.000Z" agent="cursor" version="24.7.17" type="device">
+  <diagram id="fig3_3" name="Рисунок 3.3">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="u" value="Разработчик / администратор" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="env" value="Локальная среда&#xa;Windows + Go" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="330" y="180" width="240" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="app" value="Go приложение&#xa;corporate-task-service&#xa;:8080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="650" y="180" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="REST API&#xa;/healthz, /api/v1/*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="980" y="120" width="250" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="ui" value="Web UI&#xa;/, /app.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="980" y="260" width="250" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="work" value="Рабочая эксплуатация&#xa;Авторизация -> Задачи -> Аналитика" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="190" width="320" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="go run ./cmd/server" style="endArrow=block;html=1;" edge="1" parent="1" source="u" target="env">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Запуск процесса" style="endArrow=block;html=1;" edge="1" parent="1" source="env" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Инициализация" style="endArrow=block;html=1;" edge="1" parent="1" source="app" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Инициализация" style="endArrow=block;html=1;" edge="1" parent="1" source="app" target="ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="GET /healthz, auth/login, задачи" style="endArrow=block;html=1;" edge="1" parent="1" source="u" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Открытие / и /app.html" style="endArrow=block;html=1;" edge="1" parent="1" source="u" target="ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="Bearer token + данные" style="endArrow=block;html=1;" edge="1" parent="1" source="api" target="work">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="Интерфейс управления" style="endArrow=block;html=1;" edge="1" parent="1" source="ui" target="work">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

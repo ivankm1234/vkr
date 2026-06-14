@@ -1,0 +1,25 @@
+@startuml
+title Рисунок 2.1 - Логическая схема взаимодействия компонентов корпоративного web-сервиса
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Клиент" as Client
+
+rectangle "Корпоративный web-сервис" {
+  component "Transport Layer\n(internal/transport)\nREST, маршрутизация,\nJSON, middleware" as Transport
+  component "Service Layer\n(internal/service)\nБизнес-логика,\nвалидация, аналитика" as Service
+  component "Store Layer\n(internal/store)\nSQL-репозиторий,\nоперации хранения" as Store
+  component "Model Layer\n(internal/model)\nДоменные сущности\nUser/Task/Session" as Model
+}
+database "SQLite\n(постоянное хранилище)" as DB
+
+Client --> Transport : HTTP/JSON запрос
+Transport --> Service : Валидированный запрос
+Service --> Store : Чтение/запись данных
+Store --> Model : Использование структур
+Store --> DB : SQL-запросы (CRUD)
+Service --> Transport : Результат операции
+Transport --> Client : HTTP/JSON ответ
+
+@enduml

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Task Service - Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header app-header">
+      <div>
+        <h1>Corporate Task Service</h1>
+        <p class="subtitle">Рабочая панель задач и аналитики</p>
+      </div>
+      <div class="auth-actions">
+        <span id="auth-state" class="muted">Авторизован</span>
+        <button id="logout-btn" type="button" class="button-secondary">Выйти</button>
+      </div>
+    </header>
+
+    <section class="card" style="display: none">
+      <h2>Создание задачи</h2>
+      <form id="task-form">
+        <div class="row">
+          <label for="title">Название</label>
+          <input id="title" name="title" type="text" required>
+        </div>
+        <div class="row">
+          <label for="description">Описание</label>
+          <textarea id="description" name="description" rows="3"></textarea>
+        </div>
+        <div class="row">
+          <label for="dueDate">Срок выполнения</label>
+          <input id="dueDate" name="dueDate" type="datetime-local">
+        </div>
+        <div class="row row-inline task-meta">
+          <div>
+            <label for="priority">Приоритет</label>
+            <select id="priority" name="priority">
+              <option value="low">low</option>
+              <option value="medium" selected>medium</option>
+              <option value="high">high</option>
+            </select>
+          </div>
+          <div>
+            <label for="assigneeId">Исполнитель</label>
+            <select id="assigneeId" name="assigneeId" required></select>
+          </div>
+        </div>
+        <button type="submit">Создать задачу</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Фильтры задач</h2>
+      <form id="filters-form" class="row-inline filter-row">
+        <div>
+          <label for="statusFilter">Статус</label>
+          <select id="statusFilter" name="status">
+            <option value="">Все</option>
+            <option value="todo">todo</option>
+            <option value="in_progress">in_progress</option>
+            <option value="done">done</option>
+          </select>
+        </div>
+        <div>
+          <label for="assigneeFilter">Исполнитель</label>
+          <select id="assigneeFilter" name="assigneeId">
+            <option value="">Все</option>
+          </select>
+        </div>
+        <button type="submit">Применить</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Список задач</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Assignee</th>
+            <th>Due Date</th>
+          </tr>
+        </thead>
+        <tbody id="tasks-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Статусы задач</h2>
+      <div id="analytics" class="analytics-grid"></div>
+    </section>
+
+    <p id="message" class="message"></p>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

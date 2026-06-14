@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" modified="2026-04-16T00:00:00.000Z" agent="cursor" version="24.7.17" type="device">
+  <diagram id="fig3_2" name="Рисунок 3.2">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="client" value="Тестовый клиент&#xa;PowerShell" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="170" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="gen" value="Генератор запросов&#xa;200 итераций" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="260" y="330" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="box" value="Локальный стенд" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="130" width="760" height="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="server" value="Go HTTP Server&#xa;:8080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="590" y="220" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="transport" value="Transport Layer&#xa;Auth middleware" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="820" y="220" width="190" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="service" value="Service Layer&#xa;Бизнес-логика" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="220" width="190" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="store" value="Memory Store&#xa;User/Task/Session" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="930" y="390" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="metrics" value="Метрики&#xa;Средний отклик (мс)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="260" y="520" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=block;html=1;" edge="1" parent="1" source="client" target="gen">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="GET /healthz&#xa;GET /api/v1/tasks" style="endArrow=block;html=1;" edge="1" parent="1" source="gen" target="server">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;html=1;" edge="1" parent="1" source="server" target="transport">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;html=1;" edge="1" parent="1" source="transport" target="service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;html=1;" edge="1" parent="1" source="service" target="store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Данные" style="endArrow=block;html=1;" edge="1" parent="1" source="store" target="service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="HTTP ответы" style="endArrow=block;html=1;" edge="1" parent="1" source="server" target="gen">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="Сбор времени" style="endArrow=block;html=1;" edge="1" parent="1" source="gen" target="metrics">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" modified="2026-04-07T00:00:00.000Z" agent="cursor" version="24.7.17" type="device">
+  <diagram id="fig2_1" name="Рисунок 2.1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="client" value="Клиент" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="svcBox" value="Корпоративный web-сервис" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="120" width="1250" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="transport" value="Transport Layer&#xa;internal/transport&#xa;REST, маршрутизация, JSON, middleware" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="320" y="220" width="260" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="service" value="Service Layer&#xa;internal/service&#xa;Бизнес-логика, валидация, аналитика" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="650" y="220" width="260" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="store" value="Store Layer&#xa;internal/store&#xa;Операции хранения, потокобезопасность" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="980" y="220" width="260" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="model" value="Model Layer&#xa;internal/model&#xa;User, Task, Session" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="980" y="420" width="260" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="HTTP/JSON запрос" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="client" target="transport">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Валидированный запрос" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="transport" target="service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Чтение/запись данных" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="service" target="store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Использование структур" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="store" target="model">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="Результат операции" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="service" target="transport">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="HTTP/JSON ответ" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="transport" target="client">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

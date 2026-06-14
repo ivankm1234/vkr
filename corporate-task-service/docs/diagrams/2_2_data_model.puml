@@ -1,0 +1,44 @@
+@startuml
+title Рисунок 2.2 - Логическая модель данных подсистемы пользователей, задач и сессий
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class User {
+  +id: int
+  +name: string
+  +email: string
+  +role: string
+  +passwordHash: string
+  +createdAt: datetime
+}
+
+class Task {
+  +id: int
+  +title: string
+  +description: string
+  +status: string
+  +priority: string
+  +assigneeId: int
+  +createdById: int
+  +dueDate: datetime?
+  +createdAt: datetime
+  +updatedAt: datetime
+}
+
+class Session {
+  +token: string
+  +userId: int
+}
+
+User "1" <-- "0..*" Task : assigneeId
+User "1" <-- "0..*" Task : createdById
+User "1" <-- "0..*" Session : userId
+
+note right of Task
+Один пользователь может быть:
+- автором множества задач
+- исполнителем множества задач
+end note
+
+@enduml
